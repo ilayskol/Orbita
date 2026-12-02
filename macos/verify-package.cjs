@@ -11,7 +11,7 @@ const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
  try{assert.equal(fs.readlinkSync(path.join(mount,'Applications')),'/Applications');execFileSync('ditto',[path.join(mount,app),path.join(work,app)]);}finally{execFileSync('hdiutil',['detach',mount],{stdio:'inherit'});}
  bundle=path.join(work,app);packed=path.join(bundle,'Contents/Resources/app.asar');assert.equal(sha(fs.readFileSync(packed)),sourceHash,'DMG contains different application');
  execFileSync('codesign',['--verify','--deep','--strict','--verbose=2',bundle],{stdio:'inherit'});
- const info=execFileSync('plutil',['-convert','json','-o','-',path.join(bundle,'Contents/Info.plist')],{encoding:'utf8'});const plist=JSON.parse(info);assert.equal(plist.CFBundleIdentifier,'io.pim.orbit');assert.equal(plist.CFBundleShortVersionString,'1.8.8');assert(plist.ElectronAsarIntegrity,'Missing ASAR integrity');
+ const info=execFileSync('plutil',['-convert','json','-o','-',path.join(bundle,'Contents/Info.plist')],{encoding:'utf8'});const plist=JSON.parse(info);assert.equal(plist.CFBundleIdentifier,'io.pim.orbit');assert.equal(plist.CFBundleShortVersionString,require('./package.json').version);assert(plist.ElectronAsarIntegrity,'Missing ASAR integrity');
  assert.equal(plist.CFBundleDisplayName,'Орбита');const exe=path.join(bundle,'Contents/MacOS',plist.CFBundleExecutable);
  assert.equal(execFileSync('lipo',['-archs',exe],{encoding:'utf8'}).trim(),process.arch==='arm64'?'arm64':'x86_64');
  const entries=asar.listPackage(packed).map(n=>n.replace(/^\//,'')).filter(n=>!asar.statFile(packed,n).files).sort();

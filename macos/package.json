@@ -1,7 +1,7 @@
 {
   "name": "pim-orbit",
   "productName": "Орбита",
-  "version": "1.8.8",
+  "version": "1.8.9",
   "description": "Локальная статистика по офферам и вебмастерам",
   "author": "ilayskol",
   "private": true,
